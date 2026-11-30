@@ -173,6 +173,7 @@
     <div class="dualar-list" id="dualar-container"></div>
 
     <div class="source-note" id="tts-note"></div>
+    <div class="source-note" id="sure-note"></div>
     <div class="source-note" data-i18n="source_note">Dualar hadis-i şerif ve ayet-i kerimelerden derlenmiştir; fazilet bilgileri özet olarak verilmiştir.</div>
 </div>
 
@@ -195,12 +196,16 @@
             cat_uyku: "Uyku & Uyanış",
             cat_ibadet: "İbadet & Temizlik",
             cat_ezber: "Ezberlediklerim",
+            cat_sure: "Kısa Sureler",
+            soon: "Ses yakında",
             listen: "Dinle", stop: "Durdur", audio_fail: "Ses çalınamadı",
             ezber: "Ezber", ezber1: "Okunuş gizli", ezber2: "Hepsi gizli",
             hafiz: "Ezberledim", hafiz_done: "Ezberlendi ✓", hafiz_count: "Ezberlenen",
             repeat_on: "🔁 Tekrarlı dinle: 3×", repeat_off: "🔁 Tekrarlı dinle: kapalı",
             partial_note: "Ses ayetin tamamını okur; yukarıdaki metin ayetten bir bölümdür.",
-            tts_note: "Ayet olmayan dualarda cihazın Arapça sesi kullanılır (makine okuması, yaklaşık); Hafız tilaveti sadece ayetlerde vardır. Gizli metne dokunarak görebilirsiniz.",
+            tts_note: "Hafız tilaveti ayet olan dualarda ve surelerde vardır; diğer dualar için insan sesiyle kayıt yakında eklenecek (robot sesi kullanılmıyor). Gizli metne dokunarak görebilirsiniz.",
+            sure_note: "Sure metinleri alquran.cloud'dan canlı alınır, ses Mişarî Alafasy tilavetidir; okunuş ve Diyanet meali İslam ve İhsan'ın namaz sureleri sayfasından alınmıştır.",
+            ar_fail: "Arapça metin yüklenemedi (internet bağlantısını kontrol edin)",
             pron: "Okunuşu",
             meaning: "Anlamı",
             virtue: "Fazileti / Not",
@@ -222,12 +227,16 @@
             cat_uyku: "Sleep & Waking",
             cat_ibadet: "Worship & Purity",
             cat_ezber: "Memorized",
+            cat_sure: "Short Surahs",
+            soon: "Audio coming soon",
             listen: "Listen", stop: "Stop", audio_fail: "Audio failed",
             ezber: "Memorize", ezber1: "Hide transliteration", ezber2: "Hide all",
             hafiz: "I memorized it", hafiz_done: "Memorized ✓", hafiz_count: "Memorized",
             repeat_on: "🔁 Repeat listening: 3×", repeat_off: "🔁 Repeat listening: off",
             partial_note: "The recitation covers the whole verse; the text above is a part of it.",
-            tts_note: "Non-Qur'anic prayers use your device's Arabic voice (machine reading, approximate); reciter audio exists only for verses. Tap hidden text to reveal it.",
+            tts_note: "Reciter audio exists for Qur'anic prayers and surahs; human-voice recordings for the other prayers are coming soon (no robot voice is used). Tap hidden text to reveal it.",
+            sure_note: "Surah text is loaded live from alquran.cloud, audio is by Mishary Alafasy; transliteration and the Diyanet Turkish meaning come from İslam ve İhsan's prayer-surahs page.",
+            ar_fail: "Arabic text could not be loaded (check your connection)",
             pron: "Pronunciation",
             meaning: "Meaning",
             virtue: "Virtue / Note",
@@ -249,12 +258,16 @@
             cat_uyku: "النوم والاستيقاظ",
             cat_ibadet: "العبادة والطهارة",
             cat_ezber: "محفوظاتي",
+            cat_sure: "السور القصيرة",
+            soon: "الصوت قريبًا",
             listen: "استمع", stop: "إيقاف", audio_fail: "تعذّر تشغيل الصوت",
             ezber: "حفظ", ezber1: "إخفاء النطق", ezber2: "إخفاء الكل",
             hafiz: "حفظتُه", hafiz_done: "محفوظ ✓", hafiz_count: "المحفوظ",
             repeat_on: "🔁 تكرار الاستماع: ×3", repeat_off: "🔁 تكرار الاستماع: متوقف",
             partial_note: "التلاوة تشمل الآية كاملة، والنص أعلاه جزء منها.",
-            tts_note: "الأدعية غير القرآنية تُقرأ بصوت الجهاز العربي (آلي وتقريبي)؛ تلاوة القارئ للآيات فقط. المس النص المخفي لإظهاره.",
+            tts_note: "تلاوة القارئ متوفرة للأدعية القرآنية والسور؛ وتسجيلات بصوت إنسان للأدعية الأخرى قريبًا (لا يُستخدم صوت آلي). المس النص المخفي لإظهاره.",
+            sure_note: "نصوص السور تُحمَّل مباشرة من alquran.cloud والتلاوة بصوت مشاري العفاسي؛ النطق التركي ومعنى ديانت من موقع İslam ve İhsan.",
+            ar_fail: "تعذّر تحميل النص العربي (تحقق من الاتصال)",
             pron: "النطق",
             meaning: "المعنى",
             virtue: "الفضل / ملاحظة",
@@ -275,6 +288,7 @@
         { id: 'yemek-rizik', key: 'cat_yemek' },
         { id: 'ibadet', key: 'cat_ibadet' },
         { id: 'sikinti', key: 'cat_sikinti' },
+        { id: 'sureler', key: 'cat_sure' },
         { id: 'ezber', key: 'cat_ezber' }
     ];
     const kategoriKey = Object.fromEntries(kategoriler.map(k => [k.id, k.key]));
@@ -406,6 +420,7 @@
         },
         {
             id: 14,
+            ek: ['sureler'],
             sura: 112, ayah: 1, ayahEnd: 4,
             kategori: "sabah-aksam",
             baslik: "İhlâs Suresi",
@@ -416,6 +431,7 @@
         },
         {
             id: 15,
+            ek: ['sureler'],
             sura: 113, ayah: 1, ayahEnd: 5,
             kategori: "sabah-aksam",
             baslik: "Felak Suresi",
@@ -426,6 +442,7 @@
         },
         {
             id: 16,
+            ek: ['sureler'],
             sura: 114, ayah: 1, ayahEnd: 6,
             kategori: "sabah-aksam",
             baslik: "Nâs Suresi",
@@ -523,6 +540,86 @@
             okunus: "Zehebez-zamedü vebtellethil-urûku ve sebetel-ecru inşâallâh.",
             meal: "Susuzluk gitti, damarlar ıslandı ve inşallah sevap kesinleşti.",
             fazilet: "Peygamberimiz iftar ettiğinde bu duayı okurdu. (Ebû Dâvûd, Savm)"
+        },
+        {
+            id: 27,
+            sura: 1, ayah: 1, ayahEnd: 7, live: true,
+            kategori: "sureler",
+            baslik: "Fâtiha Suresi",
+            arapca: "",
+            okunus: "Bismillâhirrahmanirrahim. Elhamdülillâhi rabbil'alemin. Errahmânir'rahim. Mâliki yevmiddin. İyyâke na'budu ve iyyâke neste'în, İhdinessırâtel mustakîm. Sırâtellezine en'amte aleyhim ğayrilmağdûbi aleyhim ve leddâllîn.",
+            meal: "Rahmân ve rahîm olan Allah'ın adıyla. Hamd (övme ve övülme), âlemlerin Rabbi Allah'a mahsustur. O, rahmândır ve rahîmdir. Ceza gününün mâlikidir. (Rabbimiz!) Ancak sana kulluk ederiz ve yalnız senden medet umarız. Bize doğru yolu göster. Kendilerine lütuf ve ikramda bulunduğun kimselerin yolunu; gazaba uğramışların ve sapmışların yolunu değil! Âmin.",
+            fazilet: "7 âyettir; namazın her rekâtında okunması vacip olan suredir."
+        },
+        {
+            id: 28,
+            sura: 105, ayah: 1, ayahEnd: 5, live: true,
+            kategori: "sureler",
+            baslik: "Fîl Suresi",
+            arapca: "",
+            okunus: "Elem tera keyfe fe'ale rabbuke biashâbilfîl. Elem yec'al keydehum fî tadlîl. Ve ersele aleyhim tayran ebâbîl. Termîhim bihicâratin min siccîl. Fece'alehum ke'asfin me'kûl.",
+            meal: "Rabbin fil sahiplerine neler etti, görmedin mi? Onların kötü planlarını boşa çıkarmadı mı? Onların üstüne sürü sürü kuşlar gönderdi. O kuşlar, onların üzerlerine pişkin tuğladan yapılmış taşlar atıyordu. Böylece Allah onları yenilip çiğnenmiş ekine çevirdi.",
+            fazilet: "5 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 29,
+            sura: 106, ayah: 1, ayahEnd: 4, live: true,
+            kategori: "sureler",
+            baslik: "Kureyş Suresi",
+            arapca: "",
+            okunus: "Li'î lâfi Kurayş'in. Îlâfihim rihleteşşitâi vessayf. Felya'budû rabbe hâzelbeyt. Ellezî et'amehum min cû'in ve âmenehum min havf.",
+            meal: "Kureyş'e kolaylaştırıldığı, evet, kış ve yaz seyahatleri onlara kolaylaştırıldığı için onlar, kendilerini açlıktan doyuran ve her çeşit korkudan emin kılan şu evin Rabbine kulluk etsinler.",
+            fazilet: "4 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 30,
+            sura: 107, ayah: 1, ayahEnd: 7, live: true,
+            kategori: "sureler",
+            baslik: "Mâûn Suresi",
+            arapca: "",
+            okunus: "Era'eytellezî yukezzibu biddîn. Fezâlikellezî, yedu'ulyetîm. Ve lâ yehuddu alâ ta'âmilmiskîn. Feveylun lilmusallîn. Ellezîne hum an salâtihim sâhûn. Ellezîne hum yurâûne. Ve yemne'ûnelmâ'ûn.",
+            meal: "Dini yalanlayanı gördün mü? İşte o, yetimi itip kakar; Yoksulu doyurmaya teşvik etmez; Yazıklar olsun o namaz kılanlara ki, onlar namazlarını ciddiye almazlar. Onlar gösteriş yapanlardır; hayra da mâni olurlar.",
+            fazilet: "7 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 31,
+            sura: 108, ayah: 1, ayahEnd: 3, live: true,
+            kategori: "sureler",
+            baslik: "Kevser Suresi",
+            arapca: "",
+            okunus: "İnnâ a'taynâkelkevser. Fesalli lirabbike venhar. İnne şânieke huvel'ebter.",
+            meal: "(Resûlüm!) Kuşkusuz biz sana Kevser'i verdik. Şimdi sen Rabbine kulluk et ve kurban kes. Asıl sonu kesik olan, şüphesiz sana hınç besleyendir.",
+            fazilet: "3 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 32,
+            sura: 109, ayah: 1, ayahEnd: 6, live: true,
+            kategori: "sureler",
+            baslik: "Kâfirûn Suresi",
+            arapca: "",
+            okunus: "Kul yâ eyyuhel kâfirûn. Lâ a'budu mâ ta'budûn. Ve lâ entum âbidûne mâ a'bud. Ve lâ ene âbidun mâ abedtum. Ve lâ entum âbidûne mâ a'bud. Lekum dînukum veliye dîn.",
+            meal: "(Resûlüm!) De ki: Ey kâfirler! Ben sizin tapmakta olduklarınıza tapmam. Siz de benim taptığıma tapmıyorsunuz. Ben de sizin taptıklarınıza asla tapacak değilim. Evet, siz de benim taptığıma tapıyor değilsiniz. Sizin dininiz size, benim dinim de banadır.",
+            fazilet: "6 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 33,
+            sura: 110, ayah: 1, ayahEnd: 3, live: true,
+            kategori: "sureler",
+            baslik: "Nasr Suresi",
+            arapca: "",
+            okunus: "İzâ câe nasrullahi velfeth. Ve raeytennâse yedhulûne fî dinillâhi efvâcâ. Fesebbih bihamdi rabbike vestağfirh. İnnehû kâne tevvâbâ.",
+            meal: "Allah'ın yardımı ve zaferi gelip de insanların bölük bölük Allah'ın dinine girmekte olduklarını gördüğün vakit Rabbine hamdederek O'nu tesbih et ve O'ndan mağfiret dile. Çünkü O, tevbeleri çok kabul edendir.",
+            fazilet: "3 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
+        },
+        {
+            id: 34,
+            sura: 111, ayah: 1, ayahEnd: 5, live: true,
+            kategori: "sureler",
+            baslik: "Tebbet (Mesed) Suresi",
+            arapca: "",
+            okunus: "Tebbet yedâ ebî lehebin ve tebb. Mâ eğnâ anhu mâluhû ve mâ keseb. Seyeslâ nâren zâte leheb. Vemraetuhû hammâletelhatab. Fî cîdihâ hablun min mesed.",
+            meal: "Ebu Leheb'in iki eli kurusun! Kurudu da. Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşte yanacak. Odun taşıyıcı olarak ve boynunda hurma lifinden bükülmüş bir ip olduğu halde karısı da (ateşe girecek).",
+            fazilet: "5 âyettir; namazda Fâtiha'dan sonra okunan kısa (zammı) surelerdendir."
         }
     ];
 
@@ -547,6 +644,7 @@
         document.getElementById('rep-btn').innerText = repeatOn ? t.repeat_on : t.repeat_off;
         document.getElementById('hafiz-count').innerText = `${t.hafiz_count}: ${hafiz.length}/${dualarVeritabani.length}`;
         document.getElementById('tts-note').innerText = t.tts_note;
+        document.getElementById('sure-note').innerText = t.sure_note;
     }
     function toggleRepeat() {
         repeatOn = !repeatOn;
@@ -559,13 +657,12 @@
     function renderDualar() {
         stopAll();
         updateTools();
-        if ('speechSynthesis' in window) speechSynthesis.getVoices();
         const container = document.getElementById('dualar-container');
         const q = (document.getElementById('search-input').value || '').trim().toLocaleLowerCase('tr');
 
         const filtrelenmis = dualarVeritabani.filter(d => {
             if (aktifKategori === 'ezber') { if (!hafiz.includes(d.id)) return false; }
-            else if (aktifKategori !== 'hepsi' && d.kategori !== aktifKategori) return false;
+            else if (aktifKategori !== 'hepsi' && d.kategori !== aktifKategori && !(d.ek && d.ek.includes(aktifKategori))) return false;
             if (!q) return true;
             return (d.baslik + ' ' + d.okunus + ' ' + d.meal + ' ' + d.fazilet).toLocaleLowerCase('tr').includes(q)
                 || d.arapca.includes(q);
@@ -582,19 +679,66 @@
                     <div class="dua-name">${escapeHtml(dua.baslik)}</div>
                     <div class="dua-tag">${t[kategoriKey[dua.kategori]]}</div>
                 </div>
-                <div class="arabic-text ezb-a" lang="ar" onclick="this.classList.toggle('shown')">${dua.arapca}</div>
+                <div class="arabic-text ezb-a" lang="ar" ${dua.live ? `data-live="${dua.id}"` : ''} onclick="this.classList.toggle('shown')">${dua.live && !dua.arapca ? '…' : dua.arapca}</div>
                 <div class="pronunciation-text ezb-p" onclick="this.classList.toggle('shown')">🔊 ${t.pron}: ${phrases(dua.okunus)}</div>
                 <div class="translation-text"><strong>${t.meaning}:</strong> ${escapeHtml(dua.meal)}</div>
                 <div class="dua-virtue">✨ <strong>${t.virtue}:</strong> ${escapeHtml(dua.fazilet)}</div>
                 ${dua.partial ? `<div class="mini-note">ℹ️ ${t.partial_note}</div>` : ''}
                 <div class="dua-actions">
-                    <button class="copy-btn play-btn" onclick="playDua(${dua.id}, this)">🔊 ${t.listen}</button>
+                    ${dua.sura ? `<button class="copy-btn play-btn" onclick="playDua(${dua.id}, this)">🔊 ${t.listen}</button>` : `<button class="copy-btn" disabled style="opacity:.55;cursor:default">🔇 ${t.soon}</button>`}
                     <button class="copy-btn" onclick="cycleEzber(${dua.id}, this)">🧠 ${[t.ezber, t.ezber1, t.ezber2][ezberLvl[dua.id] || 0]}</button>
                     <button class="copy-btn ${hafiz.includes(dua.id) ? 'on' : ''}" onclick="toggleHafiz(${dua.id}, this)">${hafiz.includes(dua.id) ? '✅ ' + t.hafiz_done : '☐ ' + t.hafiz}</button>
                     <button class="copy-btn" onclick="copyDua(${dua.id}, this)">📋 ${t.copy}</button>
                 </div>
             </div>
         `).join('');
+        loadLive(filtrelenmis);
+    }
+
+
+    // --- Sure metinleri: alquran.cloud'dan canlı (hafızadan yazılmaz) ---
+    const arCache = {};
+    function arNorm(x) { return x.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/\u0671/g, '\u0627'); }
+    function getSurah(n) {
+        if (arCache[n]) return arCache[n];
+        arCache[n] = (async () => {
+            try { const c = JSON.parse(localStorage.getItem('dua_ar_' + n)); if (c && c.length) return c; } catch (e) {}
+            const r = await fetch('https://api.alquran.cloud/v1/surah/' + n + '/quran-uthmani');
+            if (!r.ok) throw new Error('http');
+            const j = await r.json();
+            const a = j.data.ayahs.map(x => ({ n: x.numberInSurah, t: x.text }));
+            if (!a.length) throw new Error('empty');
+            try { localStorage.setItem('dua_ar_' + n, JSON.stringify(a)); } catch (e) {}
+            return a;
+        })();
+        arCache[n].catch(() => { delete arCache[n]; });
+        return arCache[n];
+    }
+    function fillAr(d) {
+        const el = document.querySelector('[data-live="' + d.id + '"]');
+        if (el) el.textContent = d.arapca || (d.arErr ? t.ar_fail : '…');
+    }
+    async function loadLive(list) {
+        for (const d of list) {
+            if (!d.live) continue;
+            if (!d.arapca) {
+                try {
+                    const ayahs = await getSurah(d.sura);
+                    const parts = ayahs.filter(x => x.n >= d.ayah && x.n <= d.ayahEnd).map(x => ({ n: x.n, t: x.t }));
+                    if (!parts.length) throw new Error('range');
+                    if (d.sura !== 1 && parts[0].n === 1) {
+                        // bazı baskılarda 1. ayetin başına besmele eklenir; ayetin kendisi sayılmaz
+                        const b = (await getSurah(1))[0].t;
+                        const bw = b.trim().split(/\s+/).length;
+                        const w = parts[0].t.trim().split(/\s+/);
+                        if (arNorm(w.slice(0, bw).join(' ')) === arNorm(b.trim())) parts[0].t = w.slice(bw).join(' ');
+                    }
+                    d.arapca = parts.map(x => x.t).join(' ');
+                    d.arErr = false;
+                } catch (e) { d.arErr = true; }
+            }
+            fillAr(d);
+        }
     }
 
     function cycleEzber(id, btn) {
@@ -618,7 +762,6 @@
 
     function stopAll() {
         if (cur) { cur.stopped = true; if (cur.audio) { cur.audio.pause(); cur.audio.src = ''; } cur = null; }
-        if ('speechSynthesis' in window) speechSynthesis.cancel();
         document.querySelectorAll('.play-btn').forEach(b => { b.innerText = '🔊 ' + t.listen; });
     }
 
@@ -626,7 +769,7 @@
         if (cur && cur.id === id) { stopAll(); return; }
         stopAll();
         const d = dualarVeritabani.find(x => x.id === id);
-        if (!d) return;
+        if (!d || !d.sura) return;
         const ctl = { id, stopped: false, audio: null };
         cur = ctl;
         let rounds = repeatOn ? 3 : 1;
@@ -644,30 +787,19 @@
             else stopAll();
         };
         const round = () => {
-            if (d.sura) {
-                const urls = [];
-                for (let a = d.ayah; a <= (d.ayahEnd || d.ayah); a++) {
-                    urls.push(`https://everyayah.com/data/Alafasy_128kbps/${String(d.sura).padStart(3, '0')}${String(a).padStart(3, '0')}.mp3`);
-                }
-                let i = 0;
-                const next = () => {
-                    const au = new Audio(urls[i]);
-                    ctl.audio = au;
-                    au.onerror = fail;
-                    au.onended = () => { if (ctl.stopped) return; if (++i < urls.length) next(); else done(); };
-                    au.play().catch(fail);
-                };
-                next();
-            } else {
-                if (!('speechSynthesis' in window)) return fail();
-                const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith('ar'));
-                if (!v) return fail();
-                const u = new SpeechSynthesisUtterance(d.arapca);
-                u.voice = v; u.lang = v.lang; u.rate = 0.7;
-                u.onend = done;
-                u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') fail(); };
-                speechSynthesis.speak(u);
+            const urls = [];
+            for (let a = d.ayah; a <= (d.ayahEnd || d.ayah); a++) {
+                urls.push(`https://everyayah.com/data/Alafasy_128kbps/${String(d.sura).padStart(3, '0')}${String(a).padStart(3, '0')}.mp3`);
             }
+            let i = 0;
+            const next = () => {
+                const au = new Audio(urls[i]);
+                ctl.audio = au;
+                au.onerror = fail;
+                au.onended = () => { if (ctl.stopped) return; if (++i < urls.length) next(); else done(); };
+                au.play().catch(fail);
+            };
+            next();
         };
         round();
     }
