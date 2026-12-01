@@ -687,7 +687,7 @@
                 <div class="dua-actions">
                     ${dua.sura ? `<button class="copy-btn play-btn" onclick="playDua(${dua.id}, this)">🔊 ${t.listen}</button>` : `<button class="copy-btn" disabled style="opacity:.55;cursor:default">🔇 ${t.soon}</button>`}
                     <button class="copy-btn" onclick="cycleEzber(${dua.id}, this)">🧠 ${[t.ezber, t.ezber1, t.ezber2][ezberLvl[dua.id] || 0]}</button>
-                    <button class="copy-btn ${hafiz.includes(dua.id) ? 'on' : ''}" onclick="toggleHafiz(${dua.id}, this)">${hafiz.includes(dua.id) ? '✅ ' + t.hafiz_done : '☐ ' + t.hafiz}</button>
+                    <button class="copy-btn ${hafiz.includes(dua.id) ? 'on' : ''}" onclick="toggleHafiz(${dua.id}, this)">${hafiz.includes(dua.id) ? '✅ ' + t.hafiz_done : '⬜ ' + t.hafiz}</button>
                     <button class="copy-btn" onclick="copyDua(${dua.id}, this)">📋 ${t.copy}</button>
                 </div>
             </div>
@@ -750,13 +750,26 @@
         btn.innerText = '🧠 ' + [t.ezber, t.ezber1, t.ezber2][lvl];
     }
 
+    // Amel Defteri bağlantısı: aynı site (aynı localStorage) üzerinden bugünün "q3" amelini işaretler
+    function amelIsaretle(amelId) {
+        try {
+            const o = JSON.parse(localStorage.getItem('amel_v1') || 'null') || { days: {}, cust: [] };
+            if (!o.days) o.days = {};
+            if (!o.cust) o.cust = [];
+            const d = new Date();
+            const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const a = o.days[k] || [];
+            if (a.indexOf(amelId) < 0) { a.push(amelId); o.days[k] = a; localStorage.setItem('amel_v1', JSON.stringify(o)); }
+        } catch (e) {}
+    }
+
     function toggleHafiz(id, btn) {
         const i = hafiz.indexOf(id);
-        if (i > -1) hafiz.splice(i, 1); else hafiz.push(id);
+        if (i > -1) hafiz.splice(i, 1); else { hafiz.push(id); amelIsaretle('q3'); }
         try { localStorage.setItem('dua_hafiz', JSON.stringify(hafiz)); } catch (e) {}
         if (aktifKategori === 'ezber') { renderDualar(); return; }
         btn.classList.toggle('on', hafiz.includes(id));
-        btn.innerText = hafiz.includes(id) ? '✅ ' + t.hafiz_done : '☐ ' + t.hafiz;
+        btn.innerText = hafiz.includes(id) ? '✅ ' + t.hafiz_done : '⬜ ' + t.hafiz;
         updateTools();
     }
 
